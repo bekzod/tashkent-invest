@@ -137,13 +137,13 @@ describe("MapPageClient mobile controls", () => {
     );
 
     const input = screen.getByRole("textbox", { name: "Qidiruv" });
-    expect(document.querySelector("#map-filter-panel")).not.toHaveClass("is-open");
+    expect(screen.getByRole("button", { name: "Filtrlarni ochish" })).toHaveAttribute("aria-expanded", "false");
 
     window.dispatchEvent(new CustomEvent("dashboard-search-focus"));
 
     expect(input).toHaveFocus();
     await waitFor(() =>
-      expect(document.querySelector("#map-filter-panel")).toHaveClass("is-open"),
+      expect(screen.getByRole("button", { name: "Filtrlarni yopish" })).toHaveAttribute("aria-expanded", "true"),
     );
   });
 
@@ -157,10 +157,9 @@ describe("MapPageClient mobile controls", () => {
     await waitFor(() =>
       expect(screen.getAllByTestId("map-result-card")).toHaveLength(12),
     );
-    const panel = document.querySelector("#map-filter-panel");
-    expect(panel).not.toHaveClass("is-open");
+    expect(screen.getByRole("button", { name: "Filtrlarni ochish" })).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(screen.getByRole("button", { name: "Filtrlarni ochish" }));
-    expect(panel).toHaveClass("is-open");
+    expect(screen.getByRole("button", { name: "Filtrlarni yopish" })).toHaveAttribute("aria-expanded", "true");
 
     fireEvent.click(screen.getByRole("button", { name: "Keyingi sahifa" }));
     expect(screen.getByRole("heading", { name: "Bounded result 13" })).toBeVisible();

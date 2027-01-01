@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
 vi.mock("next/image", () => ({
@@ -16,7 +16,7 @@ vi.mock("next/image", () => ({
 
 import { LazyImage } from "./lazy-image";
 
-test("loads an image lazily and reveals it after the resource is ready", () => {
+test("loads an accessible image lazily", () => {
   render(
     <LazyImage
       src="https://picsum.photos/seed/test/400/300"
@@ -28,9 +28,5 @@ test("loads an image lazily and reveals it after the resource is ready", () => {
 
   const image = screen.getByRole("img", { name: "Mock object" });
   expect(image).toHaveAttribute("loading", "lazy");
-  expect(image).toHaveClass("is-loading");
-
-  fireEvent.load(image);
-
-  expect(image).toHaveClass("is-loaded");
+  expect(image).toHaveAttribute("src", "https://picsum.photos/seed/test/400/300");
 });

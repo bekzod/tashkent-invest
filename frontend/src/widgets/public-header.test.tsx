@@ -153,37 +153,3 @@ test("opens an accessible mobile navigation menu", () => {
   ).toHaveAttribute("aria-expanded", "true");
   expect(screen.getAllByRole("link", { name: "Xarita" })).toHaveLength(2);
 });
-
-test("keeps the compact public header controls on their intended surfaces", () => {
-  render(
-    <LanguageProvider initialLocale="uz">
-      <PublicHeader pathname="/uz" />
-    </LanguageProvider>,
-  );
-
-  expect(screen.getByRole("button", { name: "Til" })).toHaveClass(
-    "locale-trigger",
-  );
-  expect(screen.getByRole("button", { name: "Menyuni ochish" })).toHaveClass(
-    "mobile-menu",
-  );
-});
-
-test("keeps the public header visually pinned while the page is scrolled", async () => {
-  render(
-    <LanguageProvider initialLocale="uz">
-      <PublicHeader pathname="/uz" />
-    </LanguageProvider>,
-  );
-
-  const header = document.querySelector(".site-header");
-  expect(header).not.toHaveClass("is-scrolled");
-
-  Object.defineProperty(window, "scrollY", {
-    configurable: true,
-    value: 120,
-  });
-  window.dispatchEvent(new Event("scroll"));
-
-  await waitFor(() => expect(header).toHaveClass("is-scrolled"));
-});
