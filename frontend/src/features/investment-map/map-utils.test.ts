@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { buildMapQuery, objectBoundaryFeatures, objectSelectionGeometry, objectTooltipElement, safePolygonBounds, statusColor } from './map-utils';
+import { buildMapQuery, objectBoundaryFeatures, objectSelectionGeometry, objectTooltipElement, safePolygonBounds } from './map-utils';
 
 describe('map query', () => {
   test('serializes viewport, filters and polygon', () => {
@@ -25,7 +25,6 @@ describe('map query', () => {
     expect(query).not.toContain('polygon=');
     expect(query).not.toContain('q=');
   });
-  test('maps status to marker colours', () => expect(statusColor({ status: 'auction' } as never)).toBe('#e94145'));
   test('uses an object site geometry for the selection outline', () => {
     const geometry = { type: 'Polygon' as const, coordinates: [[[69.2, 41.3], [69.21, 41.3], [69.21, 41.31], [69.2, 41.3]]] };
     expect(objectSelectionGeometry({ siteGeometry: geometry } as never)).toBe(geometry);

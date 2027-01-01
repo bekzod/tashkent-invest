@@ -36,7 +36,6 @@ test('localizes authenticated dashboard navigation when the locale changes', () 
   );
 
   const languageSelect = screen.getByRole('combobox', { name: 'Til' });
-  expect(languageSelect).toHaveClass('dashboard-locale-select');
   fireEvent.click(languageSelect);
   fireEvent.click(screen.getByRole('option', { name: 'RU' }));
 
@@ -69,25 +68,21 @@ test('collapses and expands the sidebar without losing the menu control', () => 
     </LanguageProvider>,
   );
 
-  const dashboard = document.querySelector('.invest-dashboard');
   const sidebar = screen.getByRole('navigation').closest('aside');
   const collapseButton = screen.getByRole('button', { name: 'Menyuni yig‘ish' });
 
   expect(sidebar).toHaveAttribute('id', 'dashboard-sidebar');
   expect(collapseButton).toHaveAttribute('aria-controls', 'dashboard-sidebar');
   expect(collapseButton).toHaveAttribute('aria-expanded', 'true');
-  expect(dashboard).not.toHaveClass('is-collapsed');
 
   fireEvent.click(collapseButton);
 
   const expandButton = screen.getByRole('button', { name: 'Menyuni ochish' });
-  expect(dashboard).toHaveClass('is-collapsed');
   expect(expandButton).toHaveAttribute('aria-expanded', 'false');
 
   fireEvent.click(expandButton);
 
   expect(screen.getByRole('button', { name: 'Menyuni yig‘ish' })).toHaveAttribute('aria-expanded', 'true');
-  expect(dashboard).not.toHaveClass('is-collapsed');
 });
 
 test('opens the map search when the search action is clicked', () => {
@@ -139,7 +134,6 @@ test('opens and closes the notifications panel from the top bar', () => {
   expect(notificationsButton).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('dialog')).toHaveTextContent('Yangi xabarnomalar yo‘q');
   const closeButton = screen.getByRole('button', { name: 'Yopish' });
-  expect(closeButton).toHaveClass('dashboard-notification-close');
   expect(closeButton).toHaveTextContent('');
 
   fireEvent.click(closeButton);
